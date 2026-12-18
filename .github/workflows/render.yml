@@ -2,7 +2,7 @@ name: render-dashboard
 
 on:
   schedule:
-    - cron: "*/30 * * * *"   # 每 30 分钟渲染一次
+    - cron: "*/5 * * * *"   # 每 5 分钟渲染一次
   workflow_dispatch:          # 支持手动触发
 
 permissions:
@@ -34,17 +34,16 @@ jobs:
           npx playwright install --with-deps chromium@1.49.1 || npx playwright install --with-deps chromium
 
       - name: Render dashboard
-        run: node render.js dashboard.png
+        run: node render.js dashboard.png 1072 1448
 
       - name: Convert to Kindle framebuffer raw
         run: |
           pip install --quiet pillow
           python - << 'PYEOF'
           from PIL import Image
-          im = Image.open('dashboard.png').convert('L')
-          rot = im.rotate(90, expand=True)   # 横版内容旋转为竖屏显示
+          im = Image.open('dashboard.png').convert('L')   # 竖屏原生渲染，无需旋转
           fb = Image.new('L', (1088, 1448), 255)
-          fb.paste(rot, (0, 0))
+          fb.paste(im, (0, 0))
           open('dashboard.raw', 'wb').write(fb.tobytes())
           print('raw bytes:', 1088 * 1448)
           PYEOF
