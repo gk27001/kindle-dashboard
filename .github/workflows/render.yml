@@ -23,6 +23,10 @@ jobs:
         with:
           node-version: 20
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
       - name: Install Playwright
         run: |
           npm init -y
@@ -32,10 +36,24 @@ jobs:
       - name: Render dashboard
         run: node render.js dashboard.png
 
+      - name: Convert to Kindle framebuffer raw
+        run: |
+          pip install --quiet pillow
+          python - << 'PYEOF'
+          from PIL import Image
+          im = Image.open('dashboard.png').convert('L')
+          rot = im.rotate(90, expand=True)   # 横版内容旋转为竖屏显示
+          fb = Image.new('L', (1088, 1448), 255)
+          fb.paste(rot, (0, 0))
+          open('dashboard.raw', 'wb').write(fb.tobytes())
+          print('raw bytes:', 1088 * 1448)
+          PYEOF
+
       - name: Copy to site
         run: |
           mkdir -p site
           cp dashboard.png site/dashboard.png
+          cp dashboard.raw site/dashboard.raw
           cp setup.sh site/setup.sh
           cp kindle_key.pub site/kindle_key.pub
           touch site/.nojekyll
