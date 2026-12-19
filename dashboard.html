@@ -123,8 +123,7 @@ Promise.all([
   document.getElementById("hourly").innerHTML =
     nightRects + dayRects +
     `<polyline points="${poly}" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/>` +
-    dots + labels + axisLabels +
-    `<text x="${W-pad}" y="${CH + 4}" font-size="22" text-anchor="end" fill="#777">+24h</text>`;
+    dots + labels + axisLabels;
   // 七天卡片
   const row = document.getElementById("fcrow");
   d.daily.time.slice(0,7).forEach((t, i) => {
