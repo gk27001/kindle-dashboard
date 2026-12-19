@@ -94,8 +94,8 @@ const yS = new Date(now.getFullYear(), 0, 1), yE = new Date(now.getFullYear() + 
 document.getElementById("year-pct").textContent = ((now - yS) / (yE - yS) * 100).toFixed(1) + "%";
 document.getElementById("year-fill").style.width = ((now - yS) / (yE - yS) * 100) + "%";
 Promise.all([
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=39.848&longitude=116.374&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&timezone=Asia%2FShanghai&forecast_days=7").then(r=>r.json()),
-  fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.848&longitude=116.374&current=pm2_5&timezone=Asia%2FShanghai").then(r=>r.json())
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.40&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&timezone=Asia%2FShanghai&forecast_days=7").then(r=>r.json()),
+  fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.90&longitude=116.40&current=pm2_5&timezone=Asia%2FShanghai").then(r=>r.json())
 ]).then(([d, aq]) => {
   const c = d.current;
   document.getElementById("temp").textContent = Math.round(c.temperature_2m) + "°";
