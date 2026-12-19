@@ -2,67 +2,62 @@
 <html lang="zh-CN"><head><meta charset="UTF-8"><style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { overflow: hidden; }
-body { width: 1072px; height: 1448px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #1a1a1a; padding: 45px 55px 35px; display: flex; flex-direction: column; gap: 26px; }
-.date-line { font-size: 34px; color: #555; }
-.clock-zone { height: 240px; flex-shrink: 0; }
-.card { border: 2px solid #1a1a1a; border-radius: 14px; padding: 30px 38px; }
-.card-title { font-size: 30px; color: #555; letter-spacing: 3px; margin-bottom: 16px; }
-.now-row { display: flex; align-items: center; gap: 45px; }
-.now-temp { font-size: 150px; font-weight: 700; line-height: 0.9; }
-.now-side { }
-.now-desc { font-size: 56px; font-weight: 600; }
-.now-meta { font-size: 30px; color: #555; margin-top: 12px; line-height: 1.55; }
-.now-meta b { color: #1a1a1a; }
-.sun-note { font-size: 26px; color: #999; margin-top: 10px; }
-.fc-grid { display: flex; gap: 10px; }
-.fc-card { flex: 1; text-align: center; padding: 14px 0 12px; }
-.fc-card.today { background: #1a1a1a; color: #fff; border-radius: 10px; }
-.fc-card.today .name, .fc-card.today .w, .fc-card.today .lo { color: #fff; }
-.fc-card .name { font-size: 25px; color: #555; }
-.fc-card .w { font-size: 28px; margin-top: 8px; font-weight: 600; }
+body { width: 1072px; height: 1448px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #1a1a1a; padding: 45px 55px 35px; display: flex; flex-direction: column; }
+.date-line { font-size: 32px; color: #555; display: flex; justify-content: space-between; }
+.clock-zone { height: 210px; flex-shrink: 0; }
+.now-row { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+.now-temp { font-size: 160px; font-weight: 700; line-height: 0.9; }
+.now-right { text-align: right; }
+.now-desc { font-size: 48px; font-weight: 600; }
+.now-meta { font-size: 28px; color: #555; margin-top: 10px; }
+.sec-title { font-size: 26px; color: #555; letter-spacing: 3px; margin: 34px 0 10px; }
+.chart-box { border: 1px solid #ccc; border-radius: 12px; padding: 10px; }
+.chart-box svg { display: block; width: 100%; }
+.legend { font-size: 22px; color: #777; margin-top: 6px; display: flex; gap: 30px; padding-left: 12px; }
+.fc-strip { display: flex; gap: 8px; }
+.fc-card { flex: 1; border: 1px solid #ccc; border-radius: 10px; text-align: center; padding: 14px 0 12px; }
+.fc-card.today { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
+.fc-card.today .name, .fc-card.today .lo { color: #ddd; }
+.fc-card .name { font-size: 26px; color: #555; }
+.fc-card .w { font-size: 30px; margin-top: 8px; font-weight: 600; }
 .fc-card .hi { font-size: 36px; font-weight: 700; margin-top: 8px; }
-.fc-card .lo { font-size: 25px; color: #888; margin-top: 4px; }
-.cd-row { display: flex; gap: 20px; align-items: center; }
-.cd { border: 2px solid #1a1a1a; border-radius: 10px; padding: 12px 24px; text-align: center; }
+.fc-card .lo { font-size: 26px; color: #888; margin-top: 4px; }
+.bottom { margin-top: auto; border-top: 2px solid #ddd; padding-top: 22px; display: flex; align-items: center; }
+.cd { text-align: center; margin-right: 55px; }
 .cd .label { font-size: 24px; color: #555; }
-.cd .num { font-size: 40px; font-weight: 700; }
+.cd .num { font-size: 46px; font-weight: 700; }
 .cd .num small { font-size: 22px; color: #555; font-weight: 400; }
-.yb { flex: 1; margin-left: 10px; }
+.yb { width: 240px; flex-shrink: 0; }
 .yb .yt { font-size: 24px; color: #555; display: flex; justify-content: space-between; }
 .yb .track { height: 14px; background: #e5e5e5; border-radius: 7px; margin-top: 8px; }
 .yb .fill { height: 100%; background: #444; }
-.quote { font-size: 28px; color: #333; text-align: center; line-height: 1.5; margin-top: auto; }
-.quote .a { font-size: 22px; color: #999; margin-top: 8px; }
+.quote { font-size: 24px; color: #666; text-align: center; margin-top: 18px; }
 </style></head><body>
-<div class="date-line" id="date"></div>
+<div class="date-line"><span id="date"></span><span>丰台 · 家庭看板</span></div>
 <div class="clock-zone"></div>
-<div class="card">
-  <div class="card-title">今日天气 · 丰台</div>
-  <div class="now-row">
-    <div class="now-temp" id="temp">--°</div>
-    <div class="now-side">
-      <div class="now-desc" id="desc">加载中</div>
-      <div class="now-meta">湿度 <b id="humidity">--</b> · 风速 <b id="wind">--</b> · 体感 <b id="feels">--</b><br>空气质量 PM2.5 <b><span id="pm25">--</span></b> <span id="pm25-level"></span> · <span id="sunrise">日出 --</span> / <span id="sunset">日落 --</span></div>
-    </div>
+<div class="now-row">
+  <div class="now-temp" id="temp">--°</div>
+  <div class="now-right">
+    <div class="now-desc" id="desc">加载中</div>
+    <div class="now-meta">湿度 <b id="humidity">--</b> · 风速 <b id="wind">--</b> · 体感 <b id="feels">--</b> · PM2.5 <b><span id="pm25">--</span> <span id="pm25-level"></span></b></div>
   </div>
 </div>
-<div class="card">
-  <div class="card-title">未来 7 天</div>
-  <div class="fc-grid" id="fcrow"></div>
+<div class="sec-title">未来 24 小时温度曲线</div>
+<div class="chart-box">
+  <svg id="hourly" viewBox="0 0 940 210" height="210"></svg>
+  <div class="legend"><span>● 白天时段</span><span>▨ 夜间时段</span><span>— 温度曲线（每 2 小时）</span></div>
 </div>
-<div class="card">
-  <div class="cd-row">
-    <div class="cd"><div class="label">距元旦</div><div class="num" id="cd-yuandan">--<small> 天</small></div></div>
-    <div class="cd"><div class="label">距春节</div><div class="num" id="cd-chunjie">--<small> 天</small></div></div>
-    <div class="yb">
-      <div class="yt"><span>2026 年进度</span><span id="year-pct"></span></div>
-      <div class="track"><div class="fill" id="year-fill"></div></div>
-    </div>
+<div class="sec-title">未来 7 天</div>
+<div class="fc-strip" id="fcrow"></div>
+<div class="bottom">
+  <div class="cd"><div class="label">距元旦</div><div class="num" id="cd-yuandan">--<small> 天</small></div></div>
+  <div class="cd"><div class="label">距春节</div><div class="num" id="cd-chunjie">--<small> 天</small></div></div>
+  <div class="yb">
+    <div class="yt"><span>2026 年进度</span><span id="year-pct"></span></div>
+    <div class="track"><div class="fill" id="year-fill"></div></div>
   </div>
-</div>
-<div class="quote">
-  <div id="quote">「」</div>
-  <div class="a" id="quote-from"></div>
+  <div style="flex:0.6"></div>
+  <div style="font-size:24px;color:#666;max-width:330px;text-align:right;line-height:1.4;" id="quote">「」</div>
 </div>
 <script>
 const SPRING_FESTIVAL = "2027-02-06";
@@ -77,8 +72,11 @@ document.getElementById("year-pct").textContent = ((now - yS) / (yE - yS) * 100)
 document.getElementById("year-fill").style.width = ((now - yS) / (yE - yS) * 100) + "%";
 document.getElementById("cd-yuandan").innerHTML = days(NEW_YEAR) + "<small> 天</small>";
 document.getElementById("cd-chunjie").innerHTML = days(SPRING_FESTIVAL) + "<small> 天</small>";
+fetch("https://v1.hitokoto.cn/?c=d&c=i&c=k").then(r=>r.json()).then(d => {
+  document.getElementById("quote").textContent = `「${(d.hitokoto||"").slice(0,26)}」—— ${d.from_who || d.from || ""}`;
+}).catch(()=>{});
 Promise.all([
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=39.848&longitude=116.374&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&timezone=Asia%2FShanghai&forecast_days=7").then(r=>r.json()),
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=39.848&longitude=116.374&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&timezone=Asia%2FShanghai&forecast_days=7").then(r=>r.json()),
   fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.848&longitude=116.374&current=pm2_5&timezone=Asia%2FShanghai").then(r=>r.json())
 ]).then(([d, aq]) => {
   const c = d.current;
@@ -90,9 +88,44 @@ Promise.all([
   const pm = Math.round(aq.current.pm2_5);
   document.getElementById("pm25").textContent = pm;
   document.getElementById("pm25-level").textContent = pm <= 35 ? "优" : pm <= 75 ? "良" : pm <= 115 ? "轻度" : pm <= 150 ? "中度" : pm <= 250 ? "重度" : "严重";
-  const sr = d.daily.sunrise[0].split("T")[1], ss = d.daily.sunset[0].split("T")[1];
-  document.getElementById("sunrise").textContent = "日出 " + sr;
-  document.getElementById("sunset").textContent = "日落 " + ss;
+  // 24 小时曲线
+  const H = d.hourly.time.indexOf(d.current.time.slice(0,13) + ":00");
+  const idx0 = H >= 0 ? H : 0;
+  const temps = d.hourly.temperature_2m.slice(idx0, idx0 + 25);
+  const times = d.hourly.time.slice(idx0, idx0 + 25);
+  const W = 940, CH = 170, pad = 45;
+  const tmin = Math.min(...temps) - 1, tmax = Math.max(...temps) + 1;
+  const px = i => pad + (i / (temps.length - 1)) * (W - pad * 2);
+  const py = t => CH - ((t - tmin) / (tmax - tmin)) * (CH - 24) - 12;
+  const sr = d.daily.sunrise[0].split("T")[1].slice(0,5), ss = d.daily.sunset[0].split("T")[1].slice(0,5);
+  const toMin = s => parseInt(s.slice(0,2)) * 60 + parseInt(s.slice(3,5));
+  const srM = toMin(sr), ssM = toMin(ss);
+  let nightRects = "", dayRects = "";
+  for (let i = 0; i < temps.length - 1; i++) {
+    const hh = parseInt(times[i].slice(11,13)) * 60 + parseInt(times[i].slice(14,16));
+    const isNight = hh < srM || hh > ssM;
+    const x1 = px(i), x2 = px(i+1);
+    if (isNight) nightRects += `<rect x="${x1}" y="0" width="${x2-x1}" height="${CH+8}" fill="#e8e8e8"/>`;
+    else dayRects += `<rect x="${x1}" y="0" width="${x2-x1}" height="${CH+8}" fill="#f7f7f7"/>`;
+  }
+  let poly = "";
+  temps.forEach((t, i) => { poly += `${px(i)},${py(t)} `; });
+  let dots = "", labels = "";
+  temps.forEach((t, i) => {
+    if (i % 4 === 0) {
+      dots += `<circle cx="${px(i)}" cy="${py(t)}" r="5" fill="#1a1a1a"/>`;
+      labels += `<text x="${px(i)}" y="${py(t) - 14}" font-size="24" text-anchor="middle" fill="#1a1a1a" font-weight="600">${Math.round(t)}°</text>`;
+    }
+  });
+  const hLabels = times.filter((t, i) => i % 4 === 0).map(t => t.slice(11,13) + "点");
+  let axisLabels = "";
+  hLabels.forEach((hl, i) => { axisLabels += `<text x="${px(i*4)}" y="${CH + 4}" font-size="22" text-anchor="middle" fill="#777">${hl}</text>`; });
+  document.getElementById("hourly").innerHTML =
+    nightRects + dayRects +
+    `<polyline points="${poly}" fill="none" stroke="#1a1a1a" stroke-width="4" stroke-linejoin="round"/>` +
+    dots + labels + axisLabels +
+    `<text x="${W-pad}" y="${CH + 4}" font-size="22" text-anchor="end" fill="#777">+24h</text>`;
+  // 七天卡片
   const row = document.getElementById("fcrow");
   d.daily.time.slice(0,7).forEach((t, i) => {
     const dt = new Date(t + "T00:00:00");
@@ -102,9 +135,5 @@ Promise.all([
     row.appendChild(div);
   });
 }).catch(() => { document.getElementById("desc").textContent = "天气获取失败"; });
-fetch("https://v1.hitokoto.cn/?c=d&c=i&c=k").then(r=>r.json()).then(d => {
-  document.getElementById("quote").textContent = `「${d.hitokoto}」`;
-  document.getElementById("quote-from").textContent = `—— ${d.from_who || d.from || ""}`;
-}).catch(()=>{});
 </script>
 </body></html>
