@@ -5,19 +5,17 @@ html, body { overflow: hidden; }
 body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #111; padding: 38px 56px 22px; display: flex; flex-direction: column; }
 .top { display: flex; justify-content: space-between; align-items: baseline; }
 .date-line { font-size: 36px; font-weight: 500; color: #333; letter-spacing: 1px; }
-.top-right { font-size: 30px; color: #444; }
-.top-right b { font-weight: 700; color: #111; font-size: 34px; }
 .main { display: flex; gap: 46px; margin-top: 10px; flex: 1; min-height: 0; }
-.left { width: 590px; flex-shrink: 0; display: flex; flex-direction: column; }
-.clock-zone { height: 282px; flex-shrink: 0; }
-.temp-row { display: flex; align-items: baseline; gap: 28px; margin-top: 2px; }
-.temp { font-size: 240px; font-weight: 700; line-height: 0.82; letter-spacing: -6px; }
-.desc { font-size: 92px; font-weight: 700; }
-.meta { margin-top: 30px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 22px; column-gap: 24px; }
-.meta .k { font-size: 28px; color: #666; }
+.left { width: 660px; flex-shrink: 0; display: flex; flex-direction: column; }
+.clock-zone { height: 246px; flex-shrink: 0; }
+.temp-row { display: flex; align-items: baseline; gap: 30px; margin-top: 0; }
+.temp { font-size: 300px; font-weight: 700; line-height: 0.82; letter-spacing: -8px; }
+.desc { font-size: 100px; font-weight: 700; }
+.meta { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; row-gap: 16px; column-gap: 24px; }
+.meta .k { font-size: 28px; color: #666; line-height: 1.2; }
 .meta .v { font-size: 48px; font-weight: 700; margin-top: 2px; line-height: 1.1; }
 .meta .v small { font-size: 34px; font-weight: 500; color: #333; }
-.yb { margin-top: auto; border-top: 2px solid #ddd; padding-top: 18px; }
+.yb { margin-top: auto; border-top: 2px solid #ddd; padding-top: 16px; }
 .yb .yt { font-size: 28px; color: #555; display: flex; justify-content: space-between; align-items: baseline; }
 .yb .yt b { font-size: 34px; color: #111; }
 .yb .track { height: 16px; background: #e5e5e5; border-radius: 8px; margin-top: 10px; }
@@ -25,23 +23,27 @@ body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaH
 .right { flex: 1; display: flex; flex-direction: column; min-width: 0; }
 .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .sec-title { font-size: 32px; font-weight: 600; color: #222; letter-spacing: 2px; }
-.legend { font-size: 22px; color: #777; display: flex; gap: 22px; }
+.legend { font-size: 21px; color: #777; display: flex; gap: 16px; }
 .chart-box { border: 2px solid #ddd; border-radius: 16px; padding: 8px 12px 4px; }
 .chart-box svg { display: block; width: 100%; }
-.fc { margin-top: 20px; }
-.fc-strip { display: flex; gap: 8px; }
-.fc-card { flex: 1; border: 2px solid #ddd; border-radius: 14px; text-align: center; padding: 14px 0 12px; }
+.fc { margin-top: 16px; }
+.fc-strip { display: flex; gap: 7px; }
+.fc-card { flex: 1; border: 2px solid #ddd; border-radius: 14px; text-align: center; padding: 12px 0 10px; }
 .fc-card.today { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
 .fc-card.today .name, .fc-card.today .lo { color: #ddd; }
-.fc-card .name { font-size: 28px; color: #555; }
-.fc-card .w { font-size: 32px; margin-top: 8px; font-weight: 600; }
-.fc-card .hi { font-size: 46px; font-weight: 700; margin-top: 8px; line-height: 1.1; }
-.fc-card .lo { font-size: 28px; color: #888; margin-top: 4px; }
-.quote { margin-top: 12px; border-top: 2px solid #e2e2e2; padding-top: 12px; text-align: center; font-size: 27px; color: #555; letter-spacing: 1px; }
+.fc-card .name { font-size: 27px; color: #555; }
+.fc-card .w { font-size: 31px; margin-top: 7px; font-weight: 600; }
+.fc-card .hi { font-size: 43px; font-weight: 700; margin-top: 7px; line-height: 1.1; }
+.fc-card .lo { font-size: 27px; color: #888; margin-top: 3px; }
+.cd-row { margin-top: auto; display: flex; gap: 16px; }
+.cd { flex: 1; border: 3px solid #1a1a1a; border-radius: 16px; text-align: center; padding: 12px 0 10px; }
+.cd .label { font-size: 34px; color: #555; letter-spacing: 3px; }
+.cd .num { font-size: 100px; font-weight: 700; line-height: 1.05; }
+.cd .num small { font-size: 34px; font-weight: 500; color: #444; }
+.quote { margin-top: 8px; border-top: 2px solid #e2e2e2; padding-top: 8px; text-align: center; font-size: 25px; color: #555; letter-spacing: 1px; }
 </style></head><body>
 <div class="top">
   <div class="date-line" id="date"></div>
-  <div class="top-right" id="cd-top"></div>
 </div>
 <div class="main">
   <div class="left">
@@ -61,14 +63,18 @@ body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaH
   <div class="right">
     <div class="sec-head">
       <div class="sec-title">未来 24 小时</div>
-      <div class="legend"><span>● 白天</span><span>▨ 夜间</span><span>— 每 4 小时标注</span></div>
+      <div class="legend"><span>● 白天</span><span>▨ 夜间</span><span>— 每 4 小时</span></div>
     </div>
     <div class="chart-box">
-      <svg id="hourly" viewBox="0 0 700 408"></svg>
+      <svg id="hourly" viewBox="0 0 700 280"></svg>
     </div>
     <div class="fc">
-      <div class="sec-title" style="margin-bottom:10px">未来 7 天</div>
+      <div class="sec-title" style="margin-bottom:8px">未来 7 天</div>
       <div class="fc-strip" id="fcrow"></div>
+    </div>
+    <div class="cd-row">
+      <div class="cd"><div class="label">距 元 旦</div><div class="num" id="cd-yuandan">--<small> 天</small></div></div>
+      <div class="cd"><div class="label">距 春 节</div><div class="num" id="cd-chunjie">--<small> 天</small></div></div>
     </div>
   </div>
 </div>
@@ -81,7 +87,8 @@ const week = ["周日","周一","周二","周三","周四","周五","周六"];
 const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Shanghai" }));
 const days = (d) => Math.ceil((new Date(d) - now) / 86400000);
 document.getElementById("date").textContent = `${now.getFullYear()} 年 ${now.getMonth()+1} 月 ${now.getDate()} 日 · ${week[now.getDay()]}`;
-document.getElementById("cd-top").innerHTML = `距元旦 <b>${days(NEW_YEAR)}</b> 天 · 距春节 <b>${days(SPRING_FESTIVAL)}</b> 天`;
+document.getElementById("cd-yuandan").innerHTML = days(NEW_YEAR) + "<small> 天</small>";
+document.getElementById("cd-chunjie").innerHTML = days(SPRING_FESTIVAL) + "<small> 天</small>";
 document.getElementById("year-label").textContent = `${now.getFullYear()} 年进度`;
 const yS = new Date(now.getFullYear(), 0, 1), yE = new Date(now.getFullYear() + 1, 0, 1);
 document.getElementById("year-pct").textContent = ((now - yS) / (yE - yS) * 100).toFixed(1) + "%";
@@ -99,15 +106,15 @@ Promise.all([
   const pm = Math.round(aq.current.pm2_5);
   document.getElementById("pm25").textContent = pm;
   document.getElementById("pm25-level").textContent = pm <= 35 ? "优" : pm <= 75 ? "良" : pm <= 115 ? "轻度" : pm <= 150 ? "中度" : pm <= 250 ? "重度" : "严重";
-  // 24 小时曲线（横屏版：700×408，曲线区 CH=372）
+  // 24 小时曲线（横屏矮版：700×312，曲线区 CH=280）
   const H = d.hourly.time.indexOf(d.current.time.slice(0,13) + ":00");
   const idx0 = H >= 0 ? H : 0;
   const temps = d.hourly.temperature_2m.slice(idx0, idx0 + 25);
   const times = d.hourly.time.slice(idx0, idx0 + 25);
-  const W = 700, CH = 372, pad = 44;
+  const W = 700, CH = 250, pad = 44;
   const tmin = Math.min(...temps) - 1, tmax = Math.max(...temps) + 1;
   const px = i => pad + (i / (temps.length - 1)) * (W - pad * 2);
-  const py = t => CH - 26 - ((t - tmin) / (tmax - tmin)) * (CH - 96);
+  const py = t => CH - 20 - ((t - tmin) / (tmax - tmin)) * (CH - 80);
   const sr = d.daily.sunrise[0].split("T")[1].slice(0,5), ss = d.daily.sunset[0].split("T")[1].slice(0,5);
   const toMin = s => parseInt(s.slice(0,2)) * 60 + parseInt(s.slice(3,5));
   const srM = toMin(sr), ssM = toMin(ss);
@@ -125,12 +132,12 @@ Promise.all([
   temps.forEach((t, i) => {
     if (i % 4 === 0) {
       dots += `<circle cx="${px(i)}" cy="${py(t)}" r="6" fill="#111"/>`;
-      labels += `<text x="${px(i)}" y="${py(t) - 18}" font-size="27" text-anchor="middle" fill="#111" font-weight="700">${Math.round(t)}°</text>`;
+      labels += `<text x="${px(i)}" y="${py(t) - 16}" font-size="26" text-anchor="middle" fill="#111" font-weight="700">${Math.round(t)}°</text>`;
     }
   });
   const hLabels = times.filter((t, i) => i % 4 === 0).map(t => t.slice(11,13) + "点");
   let axisLabels = "";
-  hLabels.forEach((hl, i) => { axisLabels += `<text x="${px(i*4)}" y="${CH + 32}" font-size="24" text-anchor="middle" fill="#666">${hl}</text>`; });
+  hLabels.forEach((hl, i) => { axisLabels += `<text x="${px(i*4)}" y="${CH + 24}" font-size="22" text-anchor="middle" fill="#666">${hl}</text>`; });
   document.getElementById("hourly").innerHTML =
     nightRects + dayRects +
     `<polyline points="${poly}" fill="none" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>` +
