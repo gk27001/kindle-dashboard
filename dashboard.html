@@ -4,25 +4,25 @@
 html, body { overflow: hidden; }
 body { width: 1072px; height: 1448px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #1a1a1a; padding: 45px 55px 35px; display: flex; flex-direction: column; }
 .date-line { font-size: 32px; color: #555; display: flex; justify-content: space-between; }
-.clock-zone { height: 210px; flex-shrink: 0; }
-.now-row { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+.clock-zone { height: 240px; flex-shrink: 0; }
+.now-row { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; }
 .now-temp { font-size: 160px; font-weight: 700; line-height: 0.9; }
 .now-right { text-align: right; }
 .now-desc { font-size: 48px; font-weight: 600; }
 .now-meta { font-size: 28px; color: #555; margin-top: 10px; }
-.sec-title { font-size: 26px; color: #555; letter-spacing: 3px; margin: 34px 0 10px; }
+.sec-title { font-size: 26px; color: #555; letter-spacing: 3px; margin: 44px 0 12px; }
 .chart-box { border: 1px solid #ccc; border-radius: 12px; padding: 10px; }
 .chart-box svg { display: block; width: 100%; }
 .legend { font-size: 22px; color: #777; margin-top: 6px; display: flex; gap: 30px; padding-left: 12px; }
 .fc-strip { display: flex; gap: 8px; }
-.fc-card { flex: 1; border: 1px solid #ccc; border-radius: 10px; text-align: center; padding: 14px 0 12px; }
+.fc-card { flex: 1; border: 1px solid #ccc; border-radius: 10px; text-align: center; padding: 20px 0 18px; }
 .fc-card.today { background: #1a1a1a; color: #fff; border-color: #1a1a1a; }
 .fc-card.today .name, .fc-card.today .lo { color: #ddd; }
 .fc-card .name { font-size: 26px; color: #555; }
-.fc-card .w { font-size: 30px; margin-top: 8px; font-weight: 600; }
-.fc-card .hi { font-size: 36px; font-weight: 700; margin-top: 8px; }
-.fc-card .lo { font-size: 26px; color: #888; margin-top: 4px; }
-.bottom { margin-top: auto; border-top: 2px solid #ddd; padding-top: 22px; display: flex; align-items: center; }
+.fc-card .w { font-size: 30px; margin-top: 14px; font-weight: 600; }
+.fc-card .hi { font-size: 36px; font-weight: 700; margin-top: 14px; }
+.fc-card .lo { font-size: 26px; color: #888; margin-top: 8px; }
+.bottom { margin-top: auto; border-top: 2px solid #ddd; padding-top: 26px; display: flex; align-items: center; }
 .cd { text-align: center; margin-right: 55px; }
 .cd .label { font-size: 24px; color: #555; }
 .cd .num { font-size: 46px; font-weight: 700; }
@@ -44,7 +44,7 @@ body { width: 1072px; height: 1448px; font-family: "Noto Sans SC","Microsoft YaH
 </div>
 <div class="sec-title">未来 24 小时温度曲线</div>
 <div class="chart-box">
-  <svg id="hourly" viewBox="0 0 940 210" height="210"></svg>
+  <svg id="hourly" viewBox="0 0 940 280" height="280"></svg>
   <div class="legend"><span>● 白天时段</span><span>▨ 夜间时段</span><span>— 温度曲线（每 2 小时）</span></div>
 </div>
 <div class="sec-title">未来 7 天</div>
@@ -93,7 +93,7 @@ Promise.all([
   const idx0 = H >= 0 ? H : 0;
   const temps = d.hourly.temperature_2m.slice(idx0, idx0 + 25);
   const times = d.hourly.time.slice(idx0, idx0 + 25);
-  const W = 940, CH = 170, pad = 45;
+  const W = 940, CH = 240, pad = 45;
   const tmin = Math.min(...temps) - 1, tmax = Math.max(...temps) + 1;
   const px = i => pad + (i / (temps.length - 1)) * (W - pad * 2);
   const py = t => CH - ((t - tmin) / (tmax - tmin)) * (CH - 24) - 12;
