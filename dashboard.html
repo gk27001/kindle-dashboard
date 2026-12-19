@@ -72,9 +72,49 @@ document.getElementById("year-pct").textContent = ((now - yS) / (yE - yS) * 100)
 document.getElementById("year-fill").style.width = ((now - yS) / (yE - yS) * 100) + "%";
 document.getElementById("cd-yuandan").innerHTML = days(NEW_YEAR) + "<small> 天</small>";
 document.getElementById("cd-chunjie").innerHTML = days(SPRING_FESTIVAL) + "<small> 天</small>";
-fetch("https://v1.hitokoto.cn/?c=d&c=i&c=k").then(r=>r.json()).then(d => {
-  document.getElementById("quote").textContent = `「${(d.hitokoto||"").slice(0,26)}」—— ${d.from_who || d.from || ""}`;
-}).catch(()=>{});
+// 一言按日轮换（本地固定池，按年内第几天取）：内容整天稳定，避免云端每次随机换句导致看板频繁全刷
+const QUOTES = [
+  ["你的无畏来源于无知。", "刘慈欣"],
+  ["生如夏花之绚烂，死如秋叶之静美。", "泰戈尔"],
+  ["凡是过往，皆为序章。", "莎士比亚"],
+  ["人生如逆旅，我亦是行人。", "苏轼"],
+  ["路漫漫其修远兮，吾将上下而求索。", "屈原"],
+  ["长风破浪会有时，直挂云帆济沧海。", "李白"],
+  ["我思故我在。", "笛卡尔"],
+  ["知之为知之，不知为不知。", "孔子"],
+  ["千里之行，始于足下。", "老子"],
+  ["天行健，君子以自强不息。", "《周易》"],
+  ["博学而笃志，切问而近思。", "子夏"],
+  ["学而不思则罔，思而不学则殆。", "孔子"],
+  ["山重水复疑无路，柳暗花明又一村。", "陆游"],
+  ["不以物喜，不以己悲。", "范仲淹"],
+  ["海内存知己，天涯若比邻。", "王勃"],
+  ["会当凌绝顶，一览众山小。", "杜甫"],
+  ["读书破万卷，下笔如有神。", "杜甫"],
+  ["业精于勤，荒于嬉。", "韩愈"],
+  ["锲而不舍，金石可镂。", "荀子"],
+  ["不积跬步，无以至千里。", "荀子"],
+  ["岁寒，然后知松柏之后凋也。", "孔子"],
+  ["纸上得来终觉浅，绝知此事要躬行。", "陆游"],
+  ["问渠那得清如许，为有源头活水来。", "朱熹"],
+  ["世界以痛吻我，要我报之以歌。", "泰戈尔"],
+  ["天空不留下鸟的痕迹，但我已飞过。", "泰戈尔"],
+  ["吾生也有涯，而知也无涯。", "庄子"],
+  ["合抱之木，生于毫末。", "老子"],
+  ["祸兮福之所倚，福兮祸之所伏。", "老子"],
+  ["静以修身，俭以养德。", "诸葛亮"],
+  ["淡泊以明志，宁静以致远。", "诸葛亮"],
+  ["有志者事竟成。", "《后汉书》"],
+  ["一年之计在于春，一日之计在于晨。", "《增广贤文》"],
+  ["落霞与孤鹜齐飞，秋水共长天一色。", "王勃"],
+  ["大漠孤烟直，长河落日圆。", "王维"],
+  ["行到水穷处，坐看云起时。", "王维"],
+  ["采菊东篱下，悠然见南山。", "陶渊明"],
+  ["盛年不重来，一日难再晨。", "陶渊明"],
+  ["人生代代无穷已，江月年年望相似。", "张若虚"]
+];
+const qi = Math.floor((now - new Date(now.getFullYear(), 0, 1)) / 86400000) % QUOTES.length;
+document.getElementById("quote").textContent = `「${QUOTES[qi][0]}」—— ${QUOTES[qi][1]}`;
 Promise.all([
   fetch("https://api.open-meteo.com/v1/forecast?latitude=39.848&longitude=116.374&hourly=temperature_2m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&current=temperature_2m,weather_code,wind_speed_10m,relative_humidity_2m,apparent_temperature&timezone=Asia%2FShanghai&forecast_days=7").then(r=>r.json()),
   fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=39.848&longitude=116.374&current=pm2_5&timezone=Asia%2FShanghai").then(r=>r.json())
