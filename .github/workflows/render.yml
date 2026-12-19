@@ -34,18 +34,18 @@ jobs:
           npx playwright install --with-deps chromium@1.49.1 || npx playwright install --with-deps chromium
 
       - name: Render dashboard
-        run: node render.js dashboard.png 1072 1448
+        run: node render.js dashboard.png 1448 1072
 
       - name: Convert to Kindle framebuffer raw
         run: |
           pip install --quiet pillow
           python - << 'PYEOF'
           from PIL import Image
-          im = Image.open('dashboard.png').convert('L')   # 竖屏原生渲染，无需旋转
-          fb = Image.new('L', (1088, 1448), 255)
+          im = Image.open('dashboard.png').convert('L')   # 横屏原生（rotate=0）1448x1072
+          fb = Image.new('L', (1472, 1072), 255)
           fb.paste(im, (0, 0))
           open('dashboard.raw', 'wb').write(fb.tobytes())
-          print('raw bytes:', 1088 * 1448)
+          print('raw bytes:', 1472 * 1072)
           PYEOF
 
       - name: Copy to site
