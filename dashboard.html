@@ -100,14 +100,28 @@ function fitTemp(txt) {
 }
 fitTemp("--°");
 
-fetch("https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.40&daily=weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m,weather_code&timezone=Asia%2FShanghai&forecast_days=3")
-  .then(r => r.json())
+// 天气接口：失败自动重试 3 次（云端渲染偶发网络抖动时不发坏图）
+function loadWeather(n) {
+  return fetch("https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.40&daily=weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m,weather_code&timezone=Asia%2FShanghai&forecast_days=3", { signal: AbortSignal.timeout(10000) })
+    .then(r => { if (!r.ok) throw new Error("http " + r.status); return r.json(); })
+    .catch(err => {
+      if (n > 1) return new Promise(res => setTimeout(res, 1500)).then(() => loadWeather(n - 1));
+      throw err;
+    });
+}
+loadWeather(3)
   .then(d => {
     fitTemp(Math.round(d.current.temperature_2m) + "°");
     document.getElementById("desc").textContent = WMO[d.current.weather_code] || "--";
     document.getElementById("tmax").textContent = Math.round(d.daily.temperature_2m_max[0]) + "°";
     document.getElementById("tmin").textContent = Math.round(d.daily.temperature_2m_min[0]) + "°";
+    window.__renderFailed = false;
+    window.__renderReady = true;
   })
-  .catch(() => { document.getElementById("desc").textContent = "天气获取失败"; });
+  .catch(() => {
+    document.getElementById("desc").textContent = "获取失败";
+    window.__renderFailed = true;
+    window.__renderReady = true;
+  });
 </script>
 </body></html>
