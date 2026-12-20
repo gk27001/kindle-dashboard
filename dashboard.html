@@ -269,22 +269,8 @@ Promise.all([jget(PREV, 3), jget(AIR, 3)])
     const X = i => L + cw * i / (Math.max(temps.length - 1, 1));
     const Y = t => T + ch * (1 - (t - lo) / (hi - lo));
     const hrs = times.map(t => parseInt(t.slice(11, 13), 10));
-    const srH = parseInt(sr.slice(0, 2), 10) + parseInt(sr.slice(3, 5), 10) / 60;
-    const ssH = parseInt(ss.slice(0, 2), 10) + parseInt(ss.slice(3, 5), 10) / 60;
 
     let s = "";
-    // 夜间底纹
-    let rs = -1;
-    for (let i = 0; i < times.length; i++) {
-      const night = hrs[i] < srH || hrs[i] >= ssH;
-      if (night && rs < 0) rs = i;
-      if (rs >= 0 && (!night || i === times.length - 1)) {
-        const end = night ? i + 0.5 : i - 0.5;
-        const x0 = X(Math.max(rs - 0.5, 0)), x1 = X(Math.min(end, times.length - 1));
-        s += `<rect x="${x0.toFixed(1)}" y="${T}" width="${(x1 - x0).toFixed(1)}" height="${ch}" fill="#f1f1f1"/>`;
-        rs = -1;
-      }
-    }
     // 横向参考线
     for (let k = 0; k <= 2; k++) {
       const val = lo + (hi - lo) * k / 2;
