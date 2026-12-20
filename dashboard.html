@@ -1,5 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><style>
+@font-face { font-family: "ZCOOL HuangYou"; src: url("fonts/zcool-subset.woff2") format("woff2"); font-weight: 400 800; font-display: block; }
+
 /* ============================================================
    V9 海报版（1448×1072 横屏 · 远景可读）
    左：今日天气（自适应巨字温度 + 天气 + 最高/最低）
@@ -8,7 +10,7 @@
    ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { overflow: hidden; }
-body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #111; padding: 34px 56px 22px; display: flex; flex-direction: column; }
+body { width: 1448px; height: 1072px; font-family: "ZCOOL HuangYou","Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #111; padding: 34px 56px 22px; display: flex; flex-direction: column; }
 
 .main { flex: 1; display: flex; min-height: 0; }
 
@@ -17,9 +19,9 @@ body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaH
 .cap { font-size: 46px; font-weight: 500; color: #555; letter-spacing: 8px; line-height: 1.2; white-space: nowrap; }
 .w-mid { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .temp-blk { margin: auto 0; }
-.temp { font-size: 250px; font-weight: 800; line-height: 0.90; letter-spacing: -5px; white-space: nowrap; display: inline-block; }
-.cond { font-size: 150px; font-weight: 600; line-height: 1.05; margin-top: 6px; }
-.hl { font-size: 66px; font-weight: 500; color: #555; line-height: 1.2; white-space: nowrap; padding-bottom: 4px; }
+.temp { font-size: 320px; font-weight: 800; line-height: 0.90; letter-spacing: -4px; white-space: nowrap; display: inline-block; }
+.cond { font-size: 160px; font-weight: 600; line-height: 1.05; margin-top: 4px; }
+.hl { font-size: 68px; font-weight: 500; color: #555; line-height: 1.2; white-space: nowrap; padding-bottom: 4px; }
 .hl b { font-weight: 800; color: #111; }
 
 /* ---------- 右：日期 ---------- */
@@ -28,11 +30,11 @@ body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaH
 .warn-slot { width: 360px; height: 58px; flex-shrink: 0; }
 .d-mid { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .date-blk { margin: auto 0; }
-.dline { display: flex; align-items: baseline; line-height: 0.94; white-space: nowrap; }
-.dn { font-size: 250px; font-weight: 800; letter-spacing: -5px; }
-.du { font-size: 150px; font-weight: 600; color: #3a3a3a; margin-left: 16px; }
-.wk { font-size: 150px; font-weight: 600; color: #4f4f4f; letter-spacing: 8px; line-height: 1.08; margin-top: 16px; }
-.prog { font-size: 66px; font-weight: 500; color: #555; line-height: 1.2; white-space: nowrap; padding-bottom: 4px; }
+.dline { display: flex; align-items: baseline; line-height: 0.86; white-space: nowrap; }
+.dn { font-size: 320px; font-weight: 800; letter-spacing: -4px; }
+.du { font-size: 160px; font-weight: 600; color: #3a3a3a; margin-left: 14px; }
+.wk { font-size: 160px; font-weight: 600; color: #4f4f4f; letter-spacing: 8px; line-height: 1.05; margin-top: 8px; }
+.prog { font-size: 68px; font-weight: 500; color: #555; line-height: 1.2; white-space: nowrap; padding-bottom: 4px; }
 .prog b { color: #111; font-weight: 800; }
 
 /* ---------- 底部：倒计时 ---------- */
@@ -88,11 +90,10 @@ document.getElementById("year-pct").textContent = ((now - yS) / (yE - yS) * 100)
 // 温度自适应：按实际渲染宽度缩放字号，绝不溢出左栏（如 -10° 等两位数零下）
 function fitTemp(txt) {
   const el = document.getElementById("temp");
+  el.style.fontSize = "";                 // 回到 CSS 默认字号（与日期数字完全相同）
   el.textContent = txt;
-  const box = document.querySelector(".w").getBoundingClientRect();
-  const maxW = box.width - 44 - 2 - 12;   // 减去 padding-right / border / 余量
-  let px = 520;
-  el.style.fontSize = px + "px";
+  const maxW = document.querySelector(".w").getBoundingClientRect().width - 44 - 2 - 12;
+  let px = parseFloat(getComputedStyle(el).fontSize) || 320;
   while (el.getBoundingClientRect().width > maxW && px > 120) {
     px -= 4;
     el.style.fontSize = px + "px";
