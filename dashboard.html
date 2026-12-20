@@ -274,8 +274,8 @@ Promise.all([jget(PREV, 3), jget(AIR, 3)])
     // 昼夜表达：顶部小图标（☾ 夜间 / ☀ 白天），不画整块底纹，避免右半区出现灰影
     const toH = x => parseInt(x.slice(0, 2), 10) + parseInt(x.slice(3, 5), 10) / 60;
     const srH = toH(sr), ssH = toH(ss);
-    const ICON_MOON = '<path d="M12 2a8 8 0 1 0 4.4 14.2A6.6 6.6 0 0 1 12 2z" fill="#888"/>';
-    const ICON_SUN = '<g fill="none" stroke="#888" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3.6"/><path d="M9 1v2.2M9 14.8V17M1 9h2.2M14.8 9H17M3.4 3.4l1.6 1.6M13 13l1.6 1.6M14.6 3.4L13 5M5 13l-1.6 1.6"/></g>';
+    const ICON_MOON = '<path d="M12 2a8 8 0 1 0 4.4 14.2A6.6 6.6 0 0 1 12 2z" fill="#666"/>';
+    const ICON_SUN = '<g fill="none" stroke="#666" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="9" r="3.6"/><path d="M9 1v2.2M9 14.8V17M1 9h2.2M14.8 9H17M3.4 3.4l1.6 1.6M13 13l1.6 1.6M14.6 3.4L13 5M5 13l-1.6 1.6"/></g>';
     const markSpan = (night) => {
       let a = -1;
       for (let i = 0; i <= times.length; i++) {
@@ -285,7 +285,7 @@ Promise.all([jget(PREV, 3), jget(AIR, 3)])
           const b = i - 1;
           if (b > a) {
             const cx = (X(a) + X(b)) / 2;
-            s += `<g transform="translate(${(cx - 7.5).toFixed(1)},2) scale(0.84)">${night ? ICON_MOON : ICON_SUN}</g>`;
+            s += `<g transform="translate(${(cx - 9.5).toFixed(1)},1) scale(1.06)">${night ? ICON_MOON : ICON_SUN}</g>`;
           }
           a = -1;
         }
