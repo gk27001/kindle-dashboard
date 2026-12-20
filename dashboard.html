@@ -1,55 +1,72 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><style>
 /* ============================================================
-   V8 远景大字海报（1448×1072 横屏）
-   两大区块：左 = 天气（特大温度 + 天气现象），右 = 日期（特大月日 + 星期）
-   字号体系：主视觉 530 / 250 / 210 / 150 / 96 / 说明 46
+   V9 海报版（1448×1072 横屏 · 远景可读）
+   左：今日天气（自适应巨字温度 + 天气 + 最高/最低）
+   右：日期（年份 + 特大月日 + 星期 + 年进度）
+   左右顶部小字同基线，底部数据同基线；中缝细线分隔
    ============================================================ */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html, body { overflow: hidden; }
-body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #111; padding: 40px 56px 22px; display: flex; flex-direction: column; }
+body { width: 1448px; height: 1072px; font-family: "Noto Sans SC","Microsoft YaHei",sans-serif; background: #fff; color: #111; padding: 34px 56px 22px; display: flex; flex-direction: column; }
 
 .main { flex: 1; display: flex; min-height: 0; }
 
 /* ---------- 左：天气 ---------- */
-.w { width: 720px; flex-shrink: 0; padding-right: 52px; border-right: 3px solid #e0e0e0; display: flex; flex-direction: column; }
-.cap { font-size: 46px; font-weight: 500; color: #777; letter-spacing: 4px; line-height: 1.25; }
-.temp { font-size: 530px; font-weight: 700; line-height: 0.80; letter-spacing: -16px; margin-top: 16px; }
-.cond { font-size: 210px; font-weight: 700; line-height: 1.0; margin-top: 4px; }
-.hl { margin-top: auto; font-size: 78px; font-weight: 600; color: #444; letter-spacing: 1px; white-space: nowrap; }
-.hl b { font-weight: 700; color: #111; }
+.w { width: 760px; flex-shrink: 0; padding-right: 40px; border-right: 2px solid #dcdcdc; display: flex; flex-direction: column; }
+.cap { font-size: 46px; font-weight: 500; color: #666; letter-spacing: 8px; line-height: 1.2; white-space: nowrap; }
+.w-mid { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.temp-blk { margin: auto 0; }
+.temp { font-size: 520px; font-weight: 800; line-height: 0.82; letter-spacing: -12px; white-space: nowrap; display: inline-block; }
+.cond { font-size: 170px; font-weight: 700; line-height: 1.05; margin-top: 4px; }
+.hl { font-size: 72px; font-weight: 500; color: #555; line-height: 1.2; white-space: nowrap; padding-bottom: 4px; }
+.hl b { font-weight: 800; color: #111; }
 
 /* ---------- 右：日期 ---------- */
-.d { flex: 1; padding-left: 52px; display: flex; flex-direction: column; min-width: 0; }
+.d { flex: 1; padding-left: 44px; display: flex; flex-direction: column; min-width: 0; }
 .dcap { display: flex; justify-content: space-between; align-items: flex-start; }
 .warn-slot { width: 360px; height: 58px; flex-shrink: 0; }
-.dline { font-size: 250px; font-weight: 700; line-height: 1.02; letter-spacing: -6px; margin-top: 6px; }
-.wk { font-size: 150px; font-weight: 600; color: #888; line-height: 1.15; margin-top: 4px; letter-spacing: 4px; }
-.prog { margin-top: auto; font-size: 84px; font-weight: 600; color: #555; letter-spacing: 1px; white-space: nowrap; }
-.prog b { color: #111; }
+.d-mid { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.date-blk { margin: auto 0; }
+.dline { display: flex; align-items: baseline; line-height: 0.98; white-space: nowrap; }
+.dn { font-size: 250px; font-weight: 800; letter-spacing: -6px; }
+.du { font-size: 112px; font-weight: 500; color: #777; margin-left: 14px; }
+.wk { font-size: 130px; font-weight: 600; color: #999; letter-spacing: 10px; line-height: 1.2; margin-top: 22px; }
+.prog { font-size: 72px; font-weight: 500; color: #555; line-height: 1.2; white-space: nowrap; padding-bottom: 4px; }
+.prog b { color: #111; font-weight: 800; }
 
-/* ---------- 底部：节日倒计时 ---------- */
-.foot { flex-shrink: 0; border-top: 3px solid #e2e2e2; padding-top: 12px; display: flex; justify-content: center; gap: 100px; font-size: 96px; font-weight: 700; line-height: 1.1; white-space: nowrap; }
-.foot .k { color: #555; font-weight: 600; }
-.foot .n { margin: 0 8px; }
+/* ---------- 底部：倒计时 ---------- */
+.foot { flex-shrink: 0; border-top: 2px solid #dcdcdc; padding-top: 14px; display: flex; justify-content: center; align-items: baseline; gap: 34px; white-space: nowrap; }
+.foot .k { font-size: 60px; font-weight: 500; color: #555; letter-spacing: 4px; }
+.foot .n { font-size: 86px; font-weight: 800; margin: 0 10px; }
+.foot .dot { font-size: 56px; color: #ccc; }
 </style></head><body>
 <div class="main">
   <div class="w">
     <div class="cap">今日天气</div>
-    <div class="temp" id="temp">--°</div>
-    <div class="cond" id="desc">加载中</div>
-    <div class="hl">最高 <b id="tmax">--°</b> · 最低 <b id="tmin">--°</b></div>
+    <div class="w-mid">
+      <div class="temp-blk">
+        <div class="temp" id="temp">--°</div>
+        <div class="cond" id="desc">--</div>
+      </div>
+      <div class="hl">最高 <b id="tmax">--°</b> · 最低 <b id="tmin">--°</b></div>
+    </div>
   </div>
   <div class="d">
     <div class="dcap"><span class="cap" id="year">2026 年</span><span class="warn-slot"></span></div>
-    <div class="dline" id="md1">--月</div>
-    <div class="dline" id="md2">--日</div>
-    <div class="wk" id="wk">周--</div>
-    <div class="prog">已过 <b id="year-pct">--</b></div>
+    <div class="d-mid">
+      <div class="date-blk">
+        <div class="dline"><span class="dn" id="md1">--</span><span class="du">月</span></div>
+        <div class="dline"><span class="dn" id="md2">--</span><span class="du">日</span></div>
+        <div class="wk" id="wk">周--</div>
+      </div>
+      <div class="prog">已过 <b id="year-pct">--</b></div>
+    </div>
   </div>
 </div>
 <div class="foot">
   <div><span class="k">距元旦</span><span class="n" id="cd-yuandan">--</span><span class="k">天</span></div>
+  <div class="dot">·</div>
   <div><span class="k">距春节</span><span class="n" id="cd-chunjie">--</span><span class="k">天</span></div>
 </div>
 <script>
@@ -60,17 +77,33 @@ const week = ["周日","周一","周二","周三","周四","周五","周六"];
 const now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Shanghai" }));
 const days = (d) => Math.ceil((new Date(d) - now) / 86400000);
 document.getElementById("year").textContent = `${now.getFullYear()} 年`;
-document.getElementById("md1").textContent = `${now.getMonth()+1}月`;
-document.getElementById("md2").textContent = `${now.getDate()}日`;
+document.getElementById("md1").textContent = String(now.getMonth() + 1);
+document.getElementById("md2").textContent = String(now.getDate());
 document.getElementById("wk").textContent = week[now.getDay()];
 document.getElementById("cd-yuandan").textContent = days(NEW_YEAR);
 document.getElementById("cd-chunjie").textContent = days(SPRING_FESTIVAL);
 const yS = new Date(now.getFullYear(), 0, 1), yE = new Date(now.getFullYear() + 1, 0, 1);
 document.getElementById("year-pct").textContent = ((now - yS) / (yE - yS) * 100).toFixed(1) + "%";
+
+// 温度自适应：按实际渲染宽度缩放字号，绝不溢出左栏（如 -10° 等两位数零下）
+function fitTemp(txt) {
+  const el = document.getElementById("temp");
+  el.textContent = txt;
+  const box = document.querySelector(".w").getBoundingClientRect();
+  const maxW = box.width - 40 - 2 - 12;   // 减去 padding-right / border / 余量
+  let px = 520;
+  el.style.fontSize = px + "px";
+  while (el.getBoundingClientRect().width > maxW && px > 120) {
+    px -= 4;
+    el.style.fontSize = px + "px";
+  }
+}
+fitTemp("--°");
+
 fetch("https://api.open-meteo.com/v1/forecast?latitude=39.90&longitude=116.40&daily=weather_code,temperature_2m_max,temperature_2m_min&current=temperature_2m,weather_code&timezone=Asia%2FShanghai&forecast_days=3")
   .then(r => r.json())
   .then(d => {
-    document.getElementById("temp").textContent = Math.round(d.current.temperature_2m) + "°";
+    fitTemp(Math.round(d.current.temperature_2m) + "°");
     document.getElementById("desc").textContent = WMO[d.current.weather_code] || "--";
     document.getElementById("tmax").textContent = Math.round(d.daily.temperature_2m_max[0]) + "°";
     document.getElementById("tmin").textContent = Math.round(d.daily.temperature_2m_min[0]) + "°";
